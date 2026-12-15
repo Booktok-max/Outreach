@@ -3,7 +3,7 @@ import { z } from "zod";
 import { actorName, requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { createGmailDraft } from "@/lib/gmail/gmail-api";
-import { renderEmail, EMAIL_TEMPLATES } from "@/lib/gmail/templates";
+import { renderEmail } from "@/lib/gmail/templates";
 
 const DraftRequest = z.object({
   personId: z.string().min(1).max(60),
@@ -29,8 +29,8 @@ export async function POST(request: Request) {
     if (person.outreach?.status !== "APPROVED") {
       return NextResponse.json({ error: "This author must be approved before a Gmail draft can be created." }, { status: 403 });
     }
-    if (person.outreach.suppressionReason || person.outreach.status === "SUPPRESSED") {
-      return NextResponse.json({ error: "This contact is suppressed and cannot be drafted." }, { status: 403 });
+    if (person.outreach.suppressionReason) {
+      return NextResponse.json({ error: "This contact has a suppression reason and cannot be drafted." }, { status: 403 });
     }
     if (person.emailStatus !== "VALID" || !person.primaryEmail || !EMAIL_PATTERN.test(person.primaryEmail)) {
       return NextResponse.json({ error: "A valid, verified email address is required." }, { status: 422 });
@@ -39,8 +39,6 @@ export async function POST(request: Request) {
     if (!link) return NextResponse.json({ error: "Choose a book linked to this author." }, { status: 422 });
 
     const firstName = person.firstName?.trim() || person.penName?.trim().split(/\s+/)[0] || "";
-    const template = EMAIL_TEMPLATES.find((item) => item.key === input.templateKey);
-    if (!template) return NextResponse.json({ error: "Choose a valid template." }, { status: 422 });
     const rendered = renderEmail({
       key: input.templateKey,
       firstName,

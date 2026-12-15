@@ -21,7 +21,9 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
   const eligible = lead.outreach?.status === "APPROVED" && !lead.outreach.suppressionReason && lead.emailStatus === "VALID" && Boolean(lead.primaryEmail);
   const ineligibleReason = lead.outreach?.status !== "APPROVED"
     ? "Approve this record before creating a draft."
-    : lead.emailStatus !== "VALID" || !lead.primaryEmail
+    : lead.outreach?.suppressionReason
+      ? "This contact has a suppression reason and cannot be drafted."
+      : lead.emailStatus !== "VALID" || !lead.primaryEmail
       ? "A valid email address is required before creating a draft."
       : "This record is not eligible for drafting.";
 

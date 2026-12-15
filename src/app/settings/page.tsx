@@ -35,7 +35,12 @@ export default async function SettingsPage({
       {params.gmail === "connected" ? <p className="rounded-md border border-emerald-300 p-3 text-xs">Gmail connected successfully.</p> : null}
       {params.gmail === "error" ? <p className="rounded-md border border-destructive p-3 text-xs">Gmail connection was not completed. Check OAuth configuration and try again.</p> : null}
       <Card>
-        <CardHeader><CardTitle>Gmail draft connection</CardTitle><CardDescription>Connect the mailbox that should receive reviewed author drafts. The app requests draft-composition permission only; it does not send email.</CardDescription></CardHeader>
+        <CardHeader>
+          <CardTitle>Gmail draft connection</CardTitle>
+          <CardDescription>
+            Connect the mailbox that should hold reviewed author drafts. Google&apos;s gmail.compose OAuth scope also permits sending through the API, but Outreach only creates drafts and has no send action. Any later sending decision remains manual in Gmail.
+          </CardDescription>
+        </CardHeader>
         <CardContent className="flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs">
             {gmail.connected ? <><p className="font-medium">Connected: {gmail.email}</p><p className="mt-1 text-muted-foreground">Refresh credentials are encrypted at rest.</p></> : <p className="text-muted-foreground">No Gmail mailbox connected.</p>}

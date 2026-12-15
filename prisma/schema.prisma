@@ -161,6 +161,7 @@ model Person {
   outreach       OutreachStatus?
   outreachEvents OutreachEvent[]
   importRows     ImportRow[]
+  gmailDrafts    GmailDraftLog[]
 
   @@index([primaryEmail])
   @@index([emailStatus])
@@ -202,6 +203,7 @@ model Book {
 
   people     PersonBook[]
   importRows ImportRow[]
+  gmailDrafts GmailDraftLog[]
 
   @@index([normalizedTitle])
   @@index([seriesName])
@@ -402,3 +404,33 @@ model OutreachEvent {
 }
 
 
+
+
+model GmailConnection {
+  id String @id
+  email String
+  encryptedRefreshToken String @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("gmail_connection")
+}
+
+model GmailDraftLog {
+  id String @id @default(cuid())
+  personId String
+  bookId String
+  templateKey String
+  gmailDraftId String
+  recipient String
+  subject String
+  createdBy String
+  createdAt DateTime @default(now())
+
+  person Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([personId, createdAt])
+  @@index([gmailDraftId])
+  @@map("gmail_draft_log")
+}

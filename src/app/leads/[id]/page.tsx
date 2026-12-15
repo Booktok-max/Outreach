@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
 import { LeadActions } from "@/components/leads/lead-actions";
 import { LeadEditForm } from "@/components/leads/lead-edit-form";
+import { GmailDraftComposer } from "@/components/leads/gmail-draft-composer";
 import { EmailStatusBadge, OutreachStatusBadge } from "@/components/status-badges";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getLeadDetail } from "@/lib/leads/detail";
@@ -20,6 +21,20 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
   const lead = await getLeadDetail(id);
 
   if (!lead) notFound();
+
+  const eligible =
+    lead.outreach?.status === "APPROVED" &&
+    !lead.outreach.suppressionReason &&
+    lead.emailStatus === "VALID" &&
+    Boolean(lead.primaryEmail);
+  const ineligibleReason =
+    lead.outreach?.status !== "APPROVED"
+      ? "Approve this record before creating a draft."
+      : lead.outreach?.suppressionReason
+        ? "This contact has a suppression reason and cannot be drafted."
+        : lead.emailStatus !== "VALID" || !lead.primaryEmail
+          ? "A valid email address is required before creating a draft."
+          : "This record is not eligible for drafting.";
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-4">
@@ -164,6 +179,21 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
           </CardContent>
         </Card>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Gmail draft</CardTitle>
+          <CardDescription>Generate a personalised, reviewable draft for this author.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <GmailDraftComposer
+            personId={lead.id}
+            books={lead.books.map((book) => ({ id: book.id, title: book.title }))}
+            eligible={eligible}
+            ineligibleReason={ineligibleReason}
+          />
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

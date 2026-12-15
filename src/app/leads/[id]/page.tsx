@@ -18,7 +18,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
   const { id } = await params;
   const lead = await getLeadDetail(id);
   if (!lead) notFound();
-  const eligible = lead.outreach?.status === "APPROVED" && lead.emailStatus === "VALID" && Boolean(lead.primaryEmail);
+  const eligible = lead.outreach?.status === "APPROVED" && !lead.outreach.suppressionReason && lead.emailStatus === "VALID" && Boolean(lead.primaryEmail);
   const ineligibleReason = lead.outreach?.status !== "APPROVED"
     ? "Approve this record before creating a draft."
     : lead.emailStatus !== "VALID" || !lead.primaryEmail

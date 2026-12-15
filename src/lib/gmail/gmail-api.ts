@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { getGmailAccessToken } from "./oauth";
 
 function safeHeader(value: string): string {
@@ -18,7 +19,7 @@ export async function createGmailDraft(input: {
   html: string;
 }): Promise<{ id: string; messageId?: string }> {
   const accessToken = await getGmailAccessToken();
-  const boundary = "atomic_shelf_" + crypto.randomUUID().replace(/-/g, "");
+  const boundary = "atomic_shelf_" + randomUUID().replace(/-/g, "");
   const plain = Buffer.from(input.text, "utf8").toString("base64");
   const html = Buffer.from(input.html, "utf8").toString("base64");
   const mime = [

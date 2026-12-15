@@ -100,7 +100,7 @@ export function GmailDraftComposer({
           {needsDetail ? (
             <label className="flex flex-col gap-1 text-xs">
               <span className="font-medium">Verified book-specific observation <span className="text-destructive">(required)</span></span>
-              <textarea className="min-h-24 rounded-md border bg-background px-3 py-2" value={detail} onChange={(event) => setDetail(event.target.value)} placeholder="Add a genuine detail from the book description, author site or verified source. This will be inserted as written." />
+              <textarea className="min-h-24 rounded-md border bg-background px-3 py-2" value={detail} onChange={(event) => setDetail(event.target.value)} placeholder="Add a genuine, verified book detail as a short phrase (for example, “careful portrayal of a small coastal community”). This will be inserted as written." />
               <span className="text-muted-foreground">The app will not invent a plot detail or fill this in from assumptions.</span>
             </label>
           ) : null}

@@ -46,7 +46,7 @@ export function renderEmail(input: EmailTemplateInput): RenderedEmail {
     paragraphsText = [
       "THE SHELF\nStories deserve to be discovered.\nATOMIC SHELF · BOOK DISCOVERY",
       "Hello " + firstName + ",",
-      "I came across " + title + " and was interested in " + detail,
+      "I came across " + title + " and was interested in its " + detail,
       "I’m reaching out from Atomic Shelf, a book discovery and reader promotion platform. We help independent authors make their books easier for readers to discover through The Shelf catalogue and our reader-facing features.",
       "A free place on The Shelf\nWe can list your book in The Shelf unconditionally free. There is no purchase, subscription, video or social-posting requirement.",
       "If you’d like to be included, simply reply and I’ll share the straightforward next step. Any additional promotional support is entirely optional and can be discussed separately.",
@@ -56,7 +56,7 @@ export function renderEmail(input: EmailTemplateInput): RenderedEmail {
     paragraphsText = [
       "THE SHELF\nA story worth putting in front of readers.\nBOOK SPOTLIGHT · ATOMIC SHELF",
       "Hello " + firstName + ",",
-      "I’m getting in touch about " + title + ". " + detail,
+      "I’m getting in touch about " + title + ", particularly its " + detail,
       "Atomic Shelf is a book discovery and reader promotion platform. We help readers discover books through our catalogue, curated features and book promotions, and help independent authors reach interested readers. We’d be glad to consider " + title + " for a place on The Shelf.",
       "Start with a free listing\nThe catalogue listing is unconditionally free. No purchase, subscription, video or social-posting requirement.",
       "Would you be interested in having the book included? Reply here and I’ll share the details. Optional promotional opportunities can be discussed separately if relevant.",

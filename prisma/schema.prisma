@@ -161,6 +161,7 @@ model Person {
   outreach       OutreachStatus?
   outreachEvents OutreachEvent[]
   importRows     ImportRow[]
+  gmailDrafts    GmailDraftLog[]
 
   @@index([primaryEmail])
   @@index([emailStatus])

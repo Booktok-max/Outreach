@@ -20,7 +20,7 @@ export interface RenderedEmail {
 }
 
 const SIGNATURE =
-  "Warm regards,\nNick Talam\nCo-founder | Atomic Shelf\nBook Discovery & Reader Promotion\nnick@atomic-shelf.com | 0729550524\nhttps://atomic-shelf.com\nAtomic Shelf · 12 Sonoiya Plaza, Eldoret\n\nUnsubscribe: https://atomic-shelf.com/unsubscribe";
+  "Warm regards,\nNick Talam\nCo-founder | Atomic Shelf\nBook Discovery & Reader Promotion\nnick@atomic-shelf.com | 0729550524\nhttps://atomic-shelf.com\nAtomic Shelf · 12 Sonoiya Plaza, Eldoret";
 
 function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -73,9 +73,10 @@ export function renderEmail(input: EmailTemplateInput): RenderedEmail {
     ];
   }
 
-  const text = paragraphsText.join("\n\n");
+  const bodyText = paragraphsText.join("\n\n");
+  const text = bodyText + "\n\nYou’re receiving this note because your book or author work appeared in our outreach research. If you’d prefer not to receive further emails, unsubscribe here: https://atomic-shelf.com/unsubscribe";
   const html = '<div style="max-width:620px;margin:0 auto;padding:28px 20px;font-family:Arial,Helvetica,sans-serif;color:#292724;font-size:15px;line-height:1.75"><div style="font-family:Georgia,serif;font-size:24px;color:#7b3d54;margin-bottom:20px">THE SHELF</div>' +
-    paragraphs(text) +
+    paragraphs(bodyText) +
     '<p style="margin-top:24px;padding-top:14px;border-top:1px solid #eee5df;font-size:12px;color:#827a76">You’re receiving this note because your book or author work appeared in our outreach research. If you’d prefer not to receive further emails, <a href="https://atomic-shelf.com/unsubscribe">unsubscribe here</a>.</p></div>';
   return {
     subject: selected.subject.replace("{bookTitle}", title),
